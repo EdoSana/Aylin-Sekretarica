@@ -7,10 +7,12 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
-      react(),
+      react(), 
       tailwindcss(),
       VitePWA({
+        
         registerType: 'autoUpdate',
         includeAssets: [
           'icon.svg',

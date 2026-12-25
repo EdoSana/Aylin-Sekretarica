@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Minimal permissions required for Amina AI WebView, live voice, location, and alarms.
+         NO QUERY_ALL_PACKAGES, NO SEND_SMS, NO CALL_PHONE, NO WRITE_SETTINGS. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Explicit Android 11+ (API 30+) package visibility declarations -->
+    <queries>
+        <!-- Media & Entertainment -->
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.google.android.apps.youtube.kids" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.instagram.android" />
+
+        <!-- Navigation -->
+        <package android:name="com.google.android.apps.maps" />
+
+        <!-- Communication -->
+        <package android:name="com.google.android.gm" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="com.viber.voip" />
+        <package android:name="org.telegram.messenger" />
+
+        <!-- Store & Utilities -->
+        <package android:name="com.android.vending" />
+        <package android:name="com.android.chrome" />
+        <package android:name="com.google.android.calculator" />
+
+        <!-- Safe read-only system intents (open only, no modifying settings) -->
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+
+        <!-- Allow discovering user-installed launcher apps on device for voice matching -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AminaAI"
+        android:usesCleartextTraffic="false">
+
+        <!-- singleTask preserves Amina's live conversation & WebView state
+             when switching to another app and returning back to Amina AI. -->
+        <activity
+            android:name="ai.amina.launcher.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer voice ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24A30,30 0 1,0 54,84A30,30 0 1,0 54,24Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#F2C4AB" />
+    <!-- Stylized Amina monogram -->
+    <path
+        android:fillColor="#FFF6F0"
+        android:pathData="M54,34L40,70h6.2l3.1,-8.5h9.4l3.1,8.5H68L54,34zM50.9,56.5L54,47.6l3.1,8.9H50.9z" />
+</vector>

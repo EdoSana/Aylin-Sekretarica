@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AminaAI" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/amina_bg</item>
+        <item name="android:statusBarColor">@color/amina_bg</item>
+        <item name="android:navigationBarColor">@color/amina_bg</item>
+        <item name="colorPrimary">@color/amina_wine</item>
+        <item name="colorAccent">@color/amina_accent</item>
+    </style>
+</resources>
